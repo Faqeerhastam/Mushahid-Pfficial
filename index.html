@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mushahid Official Mobile Zone</title>
+  <meta name="description" content="Official website of Mushahid Official Mobile Zone. Explore high-quality mobile accessories, watch YouTube videos, and join our social media travel hub.">
+
+  <!-- Tailwind CSS v4 Browser Compiler -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style type="text/tailwindcss">
+    :root {
+      --accent-color: rgb(0, 210, 196);
+      --accent-glow: rgba(0, 210, 196, 0.45);
+      --glow-color: rgba(0, 210, 196, 0.6);
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Keyframes for soft pulse shining effect */
+    @keyframes pulse-shine {
+      0%, 100% {
+        text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow), 0 0 35px rgba(255, 255, 255, 0.1);
+        filter: brightness(1);
+      }
+      50% {
+        text-shadow: 0 0 22px var(--accent-color), 0 0 45px var(--accent-color), 0 0 60px var(--accent-glow);
+        filter: brightness(1.2);
+      }
+    }
+
+    .shining-text {
+      animation: pulse-shine 3.5s infinite ease-in-out;
+    }
+
+    /* Glassmorphism panel styling */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.02);
+    }
+
+    /* Glassmorphism interactive cards styling */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.01);
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 25px var(--accent-glow), inset 0 0 12px var(--accent-glow);
+      transform: translateY(-6px);
+    }
+
+    /* Glass active active/hover glow indicators */
+    .nav-btn {
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-color);
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px var(--accent-color);
+    }
+
+    .nav-btn.active {
+      color: #ffffff !important;
+      text-shadow: 0 0 10px var(--accent-color);
+    }
+
+    .nav-btn.active::after {
+      width: 60%;
+    }
+
+    /* Transition states for content elements */
+    .page-section {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .page-section.hidden-section {
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+      top: 0;
+    }
+
+    .page-section.active-section {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    /* Point hover highlights */
+    .glow-item-hover {
+      transition: all 0.3s ease;
+    }
+    .glow-item-hover:hover {
+      text-shadow: 0 0 12px var(--accent-color), 0 0 24px var(--accent-glow);
+      color: var(--accent-color);
+      transform: translateX(6px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Floating elements */
+    .floating-btn {
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+    .floating-btn:hover {
+      box-shadow: 0 0 25px var(--accent-color);
+    }
+  </style>
+</head>
+<body class="bg-[#020813] text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden relative select-none">
+
+  <!-- Background Layer Stack (Fades handled by JS switching) -->
+  <div class="fixed inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+    <div id="bg-home" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-100" style="background-image: url('bg_home.png');"></div>
+    <div id="bg-about" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" style="background-image: url('bg_about.png');"></div>
+    <div id="bg-travel" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" style="background-image: url('bg_travel.png');"></div>
+    <div id="bg-social" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" style="background-image: url('bg_social.png');"></div>
+    
+    <!-- Dark Vignette Overlay to enhance text readability -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[#020813]/70 via-[#020813]/40 to-[#020813]/25"></div>
+  </div>
+
+  <!-- Header Section with Responsive Floating Glassmorphic Nav Bar -->
+  <header class="relative z-30 w-full py-6 px-4 md:px-12 flex justify-center sticky top-0">
+    <nav class="flex flex-wrap items-center justify-center gap-2 md:gap-8 bg-slate-950/50 backdrop-blur-xl py-3 px-6 md:px-12 rounded-full border border-white/10 shadow-2xl max-w-2xl w-full">
+      <button onclick="switchTab(0)" class="nav-btn active text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-semibold tracking-wide" id="tab-0">
+        <i class="fa-solid fa-house mr-1.5 text-xs opacity-85"></i>Home
+      </button>
+      <button onclick="switchTab(1)" class="nav-btn text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-semibold tracking-wide" id="tab-1">
+        <i class="fa-brands fa-youtube mr-1.5 text-xs opacity-85"></i>YouTube
+      </button>
+      <button onclick="switchTab(2)" class="nav-btn text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-semibold tracking-wide" id="tab-2">
+        <i class="fa-solid fa-share-nodes mr-1.5 text-xs opacity-85"></i>Social Hub
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Viewport Container -->
+  <main class="relative z-20 flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-col justify-start">
+    <div class="relative w-full">
+
+      <!-- ==============================================
+           PAGE 1: HOME (Mushahid Official Mobile Zone)
+           ============================================== -->
+      <section id="section-0" class="page-section active-section flex flex-col gap-10 w-full">
+        <!-- Elegant Hero Title -->
+        <div class="text-center max-w-3xl mx-auto flex flex-col items-center">
+          <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-cyan-400/30 shadow-[0_0_30px_rgba(0,210,196,0.3)] mb-6 transition-all duration-500 hover:scale-105 hover:border-cyan-400">
+            <img src="profile.png" alt="Mushahid" class="w-full h-full object-cover">
+          </div>
+          <h1 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 shining-text">
+            Mushahid Official<br class="hidden sm:inline"> Mobile Zone
+          </h1>
+          <p class="text-slate-300 text-base md:text-xl font-light tracking-wide leading-relaxed max-w-2xl mx-auto">
+            Experience premium grade mobile equipment & accessories crafted with durability. Browse our curated gear collections and order directly via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Equipment Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-4">
+          
+          <!-- Card 1: Headphones -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-headphones text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Wireless Headphones</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  High-fidelity wireless sound, active noise isolation, deep bass, and comfortable cushioned ear cups.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 2,499</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20Wireless%20Headphones%20for%20Rs.%202,499." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Earpods -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-ear-listen text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Wireless Earpods</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Ultra-compact true wireless stereo buds, instant touch control sensors, and type-C charging.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 1,899</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20Wireless%20Earpods%20for%20Rs.%201,899." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Handsfree -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-headphones-simple text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">High-Bass Handsfree</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  High-definition premium wired handsfree with built-in microphone and tangle-free cord mechanism.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 499</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20High-Bass%20Handsfree%20for%20Rs.%20499." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4: Mobile Covers -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-mobile-screen-button text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Premium Covers</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Ultra-slim shockproof hybrid cases and high-transparency crystal protectors for all device models.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 299</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20Premium%20Mobile%20Covers%20for%20Rs.%20299." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 5: Protectors -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-shield-halved text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">9H Glass Protectors</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Super tough 9H tempered glass screen protectors, edge-to-edge shield protection, oleophobic surface.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 199</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%209H%20Glass%20Protectors%20for%20Rs.%20199." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 6: Chargers -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-bolt text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Fast Chargers</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  25W speed charging power adapters and robust durable braided lightning/type-C charging cables.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 799</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20a%20Fast%20Charger%20for%20Rs.%20799." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 7: Mobile Stands -->
+          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+            <div class="flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
+                <i class="fa-solid fa-cubes text-2xl text-cyan-400"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Mobile Stands</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Fully adjustable aluminum desktop stand holder, non-slip design, perfect for streaming.
+                </p>
+              </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="text-xl font-extrabold text-white">Rs. 399</span>
+              <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20Mobile%20Stand%20for%20Rs.%20399." 
+                 target="_blank" rel="noopener noreferrer" 
+                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                <i class="fa-solid fa-cart-shopping"></i>Order
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- WhatsApp Support Banner Area -->
+        <div class="glass-panel p-8 rounded-3xl text-center max-w-2xl mx-auto border border-cyan-500/20 my-6">
+          <h3 class="text-2xl font-bold text-white mb-2">For any queries, contact here on WhatsApp</h3>
+          <p class="text-slate-300 mb-6 text-sm md:text-base">
+            Have questions about accessories or order tracking? Tap below to chat instantly with our support team.
+          </p>
+          <a href="https://wa.me/923038317618" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+            <i class="fa-brands fa-whatsapp text-2xl animate-bounce"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PAGE 2: ABOUT YOUTUBE CHANNEL (Dark Red Theme)
+           ============================================== -->
+      <section id="section-1" class="page-section hidden-section flex flex-col gap-6 items-center w-full max-w-4xl mx-auto">
+        <!-- Title -->
+        <div class="text-center">
+          <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-2 shining-text">
+            About YouTube Channel
+          </h1>
+          <p class="text-red-300 text-sm md:text-base font-light tracking-widest uppercase">
+            Official Content Hub
+          </p>
+        </div>
+
+        <!-- Image (2.jpeg) STRICTLY under the heading -->
+        <div class="w-full max-w-3xl rounded-3xl overflow-hidden border border-red-500/20 shadow-[0_0_40px_rgba(239,68,68,0.2)] bg-slate-900/50 p-2.5">
+          <div class="rounded-2xl overflow-hidden aspect-[16/9] w-full bg-slate-950">
+            <img src="2.jpeg" alt="YouTube Production Studio" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Channel description & Point-wise Text -->
+        <div class="w-full max-w-3xl flex flex-col gap-6 my-2 text-center sm:text-left">
+          <h3 class="text-2xl font-bold text-white text-center mb-2">Our Content Scope</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+                <i class="fa-solid fa-music text-red-500"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-white">Pushto Noahy</h4>
+                <p class="text-slate-400 text-xs mt-0.5">High-quality audio, deep spiritual recitations & classical compositions.</p>
+              </div>
+            </div>
+
+            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+                <i class="fa-solid fa-heart-pulse text-red-500"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-white">Pushto Seena Zani</h4>
+                <p class="text-slate-400 text-xs mt-0.5">Sincere emotional expressions, historical accounts, and cultural reflections.</p>
+              </div>
+            </div>
+
+            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+                <i class="fa-solid fa-compass text-red-500"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-white">Travel & Tour Content</h4>
+                <p class="text-slate-400 text-xs mt-0.5">Scenic documentations, exploratory vlogs of remote northern valleys and cities.</p>
+              </div>
+            </div>
+
+            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+                <i class="fa-solid fa-bullhorn text-red-500"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-white">Promoting Services</h4>
+                <p class="text-slate-400 text-xs mt-0.5">Showcasing digital businesses, tech products, and community startups.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- YouTube Link Icon Button -->
+        <div class="text-center mt-6 p-6 glass-panel rounded-3xl w-full max-w-md border border-red-500/25">
+          <p class="text-slate-300 font-light mb-4 text-sm md:text-base">Visit our YouTube channel for updates</p>
+          <a href="https://www.youtube.com/@MushahidHOfficial" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center justify-center w-20 h-20 bg-red-600 hover:bg-red-500 rounded-full transition-all duration-500 transform hover:scale-110 shadow-[0_0_20px_rgba(220,38,38,0.5)] group">
+            <i class="fa-brands fa-youtube text-4xl text-white group-hover:scale-110 transition-transform"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           PAGE 3: SOCIAL & TRAVEL HUB (Dynamic Scroll Theme)
+           ============================================== -->
+      <section id="section-2" class="page-section hidden-section flex flex-col gap-10 w-full">
+        <!-- Title -->
+        <div class="text-center max-w-3xl mx-auto">
+          <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-4 shining-text">
+            Social & Travel Hub
+          </h1>
+          <p class="text-slate-300 text-base md:text-xl font-light tracking-wide max-w-2xl mx-auto">
+            Experience our traveling logs and visual stories. Scroll down to see our social platforms and interactive updates.
+          </p>
+        </div>
+
+        <!-- Media Gallery (3.jpeg, 4.jpeg, 5.jpeg, 6.jpeg) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-4">
+          
+          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
+            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
+              <img src="3.jpeg" alt="Travel Frame 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </div>
+
+          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
+            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
+              <img src="4.jpeg" alt="Travel Frame 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </div>
+
+          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
+            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
+              <img src="5.jpeg" alt="Travel Frame 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </div>
+
+          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
+            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
+              <img src="6.jpeg" alt="Travel Frame 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Details and Social links stacked layout -->
+        <div class="flex flex-col gap-10 my-4">
+          
+          <!-- Key Points of Hub -->
+          <div class="flex flex-col gap-6 max-w-4xl mx-auto w-full">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white text-center">Hub Highlights</h2>
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <li class="glow-item-hover flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5">
+                <span class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center border border-emerald-500/30 text-emerald-400 shrink-0">
+                  <i class="fa-solid fa-bell text-xl"></i>
+                </span>
+                <div>
+                  <h4 class="text-lg font-bold text-white mb-2">Keep yourself updated with our content</h4>
+                  <p class="text-slate-400 text-sm leading-relaxed">Stay connected across Facebook and Instagram to receive instant alerts of new updates.</p>
+                </div>
+              </li>
+              <li class="glow-item-hover flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5">
+                <span class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center border border-emerald-500/30 text-emerald-400 shrink-0">
+                  <i class="fa-solid fa-circle-play text-xl"></i>
+                </span>
+                <div>
+                  <h4 class="text-lg font-bold text-white mb-2">Watch informative videos</h4>
+                  <p class="text-slate-400 text-sm leading-relaxed">Unlock high-quality vlogs detailing geographical regions and technical services.</p>
+                </div>
+              </li>
+              <li class="glow-item-hover flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5">
+                <span class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center border border-emerald-500/30 text-emerald-400 shrink-0">
+                  <i class="fa-solid fa-face-smile text-xl"></i>
+                </span>
+                <div>
+                  <h4 class="text-lg font-bold text-white mb-2">Travel & funny content</h4>
+                  <p class="text-slate-400 text-sm leading-relaxed">Enjoy hilarious reels and memorable moments from our tour packages.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- "Join us on" Heading + Social Icons Grid -->
+          <div class="glass-panel p-8 rounded-3xl text-center flex flex-col items-center justify-center gap-6 border border-emerald-500/20 max-w-5xl mx-auto w-full">
+            <div>
+              <h3 class="text-3xl font-extrabold text-white tracking-wide">Join us on</h3>
+              <p class="text-slate-400 mt-2 text-sm max-w-md mx-auto">Follow us on our official handles to stay in touch!</p>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 w-full mt-2">
+              
+              <!-- TikTok Card -->
+              <a href="https://www.tiktok.com/@mushahidhofficial" target="_blank" rel="noopener noreferrer" 
+                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-cyan-400/30 text-center transition-all duration-300 hover:scale-105 group">
+                <div class="w-16 h-16 rounded-full bg-black flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.15)] group-hover:shadow-[0_0_20px_rgba(0,242,254,0.6)] transition-all animate-pulse">
+                  <i class="fa-brands fa-tiktok text-3xl text-white"></i>
+                </div>
+                <span class="text-white font-bold group-hover:text-cyan-400 transition-colors text-xs md:text-sm tracking-wide">Mushahid Official TikTok</span>
+              </a>
+
+              <!-- Instagram Card -->
+              <a href="https://www.instagram.com/mushahidhofficial" target="_blank" rel="noopener noreferrer" 
+                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-pink-500/30 text-center transition-all duration-300 hover:scale-105 group">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.2)] group-hover:shadow-[0_0_20px_rgba(236,72,153,0.6)] transition-all animate-pulse">
+                  <i class="fa-brands fa-instagram text-3xl text-white"></i>
+                </div>
+                <span class="text-white font-bold group-hover:text-pink-400 transition-colors text-xs md:text-sm tracking-wide">Official Instagram</span>
+              </a>
+
+              <!-- Facebook Card -->
+              <a href="https://www.facebook.com/share/1DwpShYYYk/" target="_blank" rel="noopener noreferrer" 
+                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-blue-500/30 text-center transition-all duration-300 hover:scale-105 group">
+                <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.2)] group-hover:shadow-[0_0_20px_rgba(37,99,235,0.6)] transition-all animate-pulse">
+                  <i class="fa-brands fa-facebook-f text-3xl text-white"></i>
+                </div>
+                <span class="text-white font-bold group-hover:text-blue-400 transition-colors text-xs md:text-sm tracking-wide">Official Facebook</span>
+              </a>
+
+              <!-- YouTube Card -->
+              <a href="https://www.youtube.com/@MushahidHOfficial" target="_blank" rel="noopener noreferrer" 
+                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-red-500/30 text-center transition-all duration-300 hover:scale-105 group">
+                <div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.2)] group-hover:shadow-[0_0_20px_rgba(239,68,68,0.6)] transition-all animate-pulse">
+                  <i class="fa-brands fa-youtube text-3xl text-white"></i>
+                </div>
+                <span class="text-white font-bold group-hover:text-red-400 transition-colors text-xs md:text-sm tracking-wide">Official YouTube</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Sleek Immersive Glass Footer -->
+  <footer class="relative z-30 w-full mt-12 bg-slate-950/40 border-t border-white/5 backdrop-blur-md py-6 text-center">
+    <p class="text-slate-500 text-xs tracking-wider">
+      &copy; 2026 Mushahid Official Mobile Zone. All Rights Reserved. Built with Visual Excellence.
+    </p>
+  </footer>
+
+  <!-- Fixed Neon WhatsApp Button (Bottom-Right corner) -->
+  <a href="https://wa.me/923038317618" target="_blank" rel="noopener noreferrer" 
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full flex items-center justify-center text-2xl transition-all duration-300 hover:scale-110 shadow-[0_0_15px_rgba(16,185,129,0.5)] cursor-pointer animate-bounce"
+     id="whatsapp-fixed">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Vanilla JS Controller Engine -->
+  <script>
+    let currentTab = 0;
+
+    // Theme values configuration for state switches
+    const tabThemes = [
+      {
+        color: 'rgb(0, 210, 196)',       // Neon Cyan-Teal
+        glow: 'rgba(0, 210, 196, 0.45)',
+        glowText: 'rgba(0, 210, 196, 0.6)',
+        bgId: 'bg-home'
+      },
+      {
+        color: 'rgb(239, 68, 68)',       // Neon Red
+        glow: 'rgba(239, 68, 68, 0.45)',
+        glowText: 'rgba(239, 68, 68, 0.6)',
+        bgId: 'bg-about'
+      },
+      {
+        color: 'rgb(34, 197, 94)',       // Travel Green
+        glow: 'rgba(34, 197, 94, 0.45)',
+        glowText: 'rgba(34, 197, 94, 0.6)',
+        bgId: 'bg-travel'
+      }
+    ];
+
+    /**
+     * Handles tab switching state changes
+     */
+    function switchTab(index) {
+      if (index === currentTab) return;
+
+      const prevSection = document.getElementById(`section-${currentTab}`);
+      const nextSection = document.getElementById(`section-${index}`);
+
+      // Hide previous section content
+      prevSection.classList.remove('active-section');
+      prevSection.classList.add('hidden-section');
+
+      // Setup Background transitions
+      const bgIds = ['bg-home', 'bg-about', 'bg-travel', 'bg-social'];
+      
+      bgIds.forEach(bgId => {
+        const el = document.getElementById(bgId);
+        
+        if (index === 2) {
+          // If entering Social Hub (Tab 2), calculate scroll dynamic opacity
+          if (bgId === 'bg-travel') el.style.opacity = '1';
+          else if (bgId === 'bg-social') el.style.opacity = '0';
+          else el.style.opacity = '0';
+        } else {
+          // Normal background opacity toggles
+          if (bgId === tabThemes[index].bgId) {
+            el.style.opacity = '1';
+          } else {
+            el.style.opacity = '0';
+          }
+        }
+      });
+
+      // Update color system properties
+      const activeTheme = tabThemes[index];
+      const root = document.documentElement;
+      root.style.setProperty('--accent-color', activeTheme.color);
+      root.style.setProperty('--accent-glow', activeTheme.glow);
+      root.style.setProperty('--glow-color', activeTheme.glowText);
+
+      // Instantly adjust fixed WhatsApp button theme matches
+      const waButton = document.getElementById('whatsapp-fixed');
+      if (waButton) {
+        if (index === 1) {
+          waButton.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.5)';
+          waButton.classList.replace('bg-emerald-500', 'bg-red-600');
+          waButton.classList.replace('hover:bg-emerald-400', 'hover:bg-red-500');
+        } else if (index === 2) {
+          waButton.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.5)';
+          waButton.classList.replace('bg-red-600', 'bg-emerald-500');
+          waButton.classList.replace('hover:bg-red-500', 'hover:bg-emerald-400');
+        } else {
+          waButton.style.boxShadow = '0 0 15px rgba(0, 210, 196, 0.5)';
+          waButton.classList.replace('bg-red-600', 'bg-cyan-500');
+          waButton.classList.replace('hover:bg-red-500', 'hover:bg-cyan-400');
+          waButton.classList.replace('bg-emerald-500', 'bg-cyan-500');
+          waButton.classList.replace('hover:bg-emerald-400', 'hover:bg-cyan-400');
+        }
+      }
+
+      // Update Nav active tags styles
+      document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Scroll viewport back to top smoothly on switch
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Fade-in new section content
+      setTimeout(() => {
+        nextSection.classList.remove('hidden-section');
+        nextSection.classList.add('active-section');
+      }, 100);
+
+      currentTab = index;
+    }
+
+    /**
+     * Scroll dynamic background transitions listener (Only on Tab 2)
+     */
+    window.addEventListener('scroll', () => {
+      if (currentTab === 2) {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        
+        if (scrollHeight > 0) {
+          const ratio = Math.min(Math.max(scrollTop / scrollHeight, 0), 1);
+          
+          // Interpolate background image crossfades
+          document.getElementById('bg-travel').style.opacity = (1 - ratio).toString();
+          document.getElementById('bg-social').style.opacity = ratio.toString();
+
+          // Interpolate accent theme color green-rgb(34, 197, 94) to instagram/tiktok mix-rgb(219, 39, 119)
+          const startRGB = [34, 197, 94];
+          const endRGB = [219, 39, 119];
+          
+          const r = Math.round(startRGB[0] + (endRGB[0] - startRGB[0]) * ratio);
+          const g = Math.round(startRGB[1] + (endRGB[1] - startRGB[1]) * ratio);
+          const b = Math.round(startRGB[2] + (endRGB[2] - startRGB[2]) * ratio);
+
+          const root = document.documentElement;
+          root.style.setProperty('--accent-color', `rgb(${r}, ${g}, ${b})`);
+          root.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.45)`);
+          root.style.setProperty('--glow-color', `rgba(${r}, ${g}, ${b}, 0.6)`);
+
+          const waButton = document.getElementById('whatsapp-fixed');
+          if (waButton) {
+            waButton.style.boxShadow = `0 0 15px rgba(${r}, ${g}, ${b}, 0.5)`;
+          }
+        }
+      }
+    });
+
+    // Initialize Page 1 defaults
+    window.addEventListener('DOMContentLoaded', () => {
+      const root = document.documentElement;
+      root.style.setProperty('--accent-color', 'rgb(0, 210, 196)');
+      root.style.setProperty('--accent-glow', 'rgba(0, 210, 196, 0.45)');
+      root.style.setProperty('--glow-color', 'rgba(0, 210, 196, 0.6)');
+      
+      const waButton = document.getElementById('whatsapp-fixed');
+      if (waButton) {
+        waButton.classList.replace('bg-emerald-500', 'bg-cyan-500');
+        waButton.classList.replace('hover:bg-emerald-400', 'hover:bg-cyan-400');
+        waButton.style.boxShadow = '0 0 15px rgba(0, 210, 196, 0.5)';
+      }
+    });
+
+    // Small Twinkling Stars Animation Engine
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.createElement('canvas');
+      canvas.id = 'stars-canvas';
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '5';
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const numStars = 60;
+      for (let i = 0; i < numStars; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.3 + 0.4,
+          alpha: Math.random(),
+          speed: Math.random() * 0.012 + 0.004,
+          vx: (Math.random() - 0.5) * 0.15,
+          vy: -(Math.random() * 0.2 + 0.05)
+        });
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        stars.forEach(star => {
+          star.x += star.vx;
+          star.y += star.vy;
+          star.alpha += star.speed;
+
+          if (star.alpha > 1 || star.alpha < 0) {
+            star.speed = -star.speed;
+          }
+
+          // Reset if offscreen
+          if (star.y < 0) {
+            star.y = canvas.height;
+            star.x = Math.random() * canvas.width;
+          }
+          if (star.x < 0 || star.x > canvas.width) {
+            star.x = Math.random() * canvas.width;
+          }
+
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, Math.min(star.alpha, 1))})`;
+          ctx.shadowBlur = 4;
+          ctx.shadowColor = 'white';
+          ctx.fill();
+        });
+
+        requestAnimationFrame(drawStars);
+      }
+
+      drawStars();
+    });
+  </script>
+</body>
+</html>
