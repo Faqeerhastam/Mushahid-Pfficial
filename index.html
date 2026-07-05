@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full scroll-smooth">
+<html lang="en" class="h-full scroll-smooth select-none">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,63 +17,56 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <style type="text/tailwindcss">
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+
+  <style>
     :root {
       --accent-color: rgb(0, 210, 196);
       --accent-glow: rgba(0, 210, 196, 0.45);
       --glow-color: rgba(0, 210, 196, 0.6);
+      --pulse-color: 0, 210, 196;
     }
 
     body {
       font-family: 'Outfit', sans-serif;
+      cursor: none; /* Hide default cursor on desktop */
     }
 
-    /* Keyframes for soft pulse shining effect */
-    @keyframes pulse-shine {
-      0%, 100% {
-        text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow), 0 0 35px rgba(255, 255, 255, 0.1);
-        filter: brightness(1);
-      }
-      50% {
-        text-shadow: 0 0 22px var(--accent-color), 0 0 45px var(--accent-color), 0 0 60px var(--accent-glow);
-        filter: brightness(1.2);
+    @media (max-width: 768px) {
+      body {
+        cursor: auto; /* Fallback for touch screens */
       }
     }
 
-    .shining-text {
-      animation: pulse-shine 3.5s infinite ease-in-out;
-    }
-
-    /* Glassmorphism panel styling */
+    /* Elegant Glassmorphism */
     .glass-panel {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.035);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.02);
     }
 
-    /* Glassmorphism interactive cards styling */
     .glass-card {
-      background: rgba(255, 255, 255, 0.035);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.01);
-      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.01);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
     }
 
     .glass-card:hover {
-      background: rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.06);
       border-color: var(--accent-color);
-      box-shadow: 0 0 25px var(--accent-glow), inset 0 0 12px var(--accent-glow);
-      transform: translateY(-6px);
+      box-shadow: 0 0 30px var(--accent-glow), inset 0 0 15px var(--accent-glow);
     }
 
-    /* Glass active active/hover glow indicators */
+    /* Custom Navigation Button Indicator */
     .nav-btn {
       position: relative;
-      transition: all 0.4s ease;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .nav-btn::after {
@@ -82,11 +75,12 @@
       bottom: -6px;
       left: 50%;
       width: 0;
-      height: 2px;
+      height: 3px;
       background-color: var(--accent-color);
       transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
       transform: translateX(-50%);
-      box-shadow: 0 0 10px var(--accent-color);
+      border-radius: 9999px;
+      box-shadow: 0 0 12px var(--accent-color);
     }
 
     .nav-btn.active {
@@ -95,111 +89,139 @@
     }
 
     .nav-btn.active::after {
-      width: 60%;
+      width: 50%;
     }
 
-    /* Transition states for content elements */
+    /* Text Bloom / Glow Intensity Effect */
+    .text-bloom {
+      transition: text-shadow 0.4s ease, color 0.4s ease, filter 0.4s ease;
+    }
+
+    .text-bloom:hover {
+      color: #ffffff !important;
+      text-shadow: 0 0 15px var(--accent-color), 0 0 30px var(--accent-color);
+      filter: brightness(1.25);
+    }
+
+    /* Custom Header Glow matching current color scheme */
+    .neon-glow-header {
+      text-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow);
+      transition: text-shadow 0.6s ease;
+    }
+
+    /* Micro-Pulse Heartbeat Animation */
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+      50% {
+        transform: scale(1.035);
+        filter: brightness(1.15);
+      }
+    }
+
+    .pulse-heartbeat {
+      animation: heartbeat 2.5s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Lazy loading blur styles */
+    .progress-image-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skeleton-loader {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: loading-shimmer 1.5s infinite;
+    }
+
+    @keyframes loading-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* GSAP will animate sections. Display is none initially for inactive */
     .page-section {
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .page-section.hidden-section {
       opacity: 0;
-      transform: translateY(24px);
-      pointer-events: none;
-      position: absolute;
-      width: 100%;
-      top: 0;
+      transform: translateY(30px);
     }
 
     .page-section.active-section {
       opacity: 1;
       transform: translateY(0);
-      pointer-events: auto;
-      position: relative;
     }
 
-    /* Point hover highlights */
-    .glow-item-hover {
-      transition: all 0.3s ease;
-    }
-    .glow-item-hover:hover {
-      text-shadow: 0 0 12px var(--accent-color), 0 0 24px var(--accent-glow);
-      color: var(--accent-color);
-      transform: translateX(6px);
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    /* Floating elements */
-    .floating-btn {
-      box-shadow: 0 0 15px var(--accent-glow);
-    }
-    .floating-btn:hover {
-      box-shadow: 0 0 25px var(--accent-color);
+    .hidden-section {
+      display: none;
     }
   </style>
 </head>
 <body class="bg-[#020813] text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden relative select-none">
 
-  <!-- Background Layer Stack (Fades handled by JS switching) -->
+  <!-- Background Layer Stack (GSAP fades and zooms) -->
   <div class="fixed inset-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-    <div id="bg-home" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-100" style="background-image: url('bg_home.png');"></div>
-    <div id="bg-about" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" style="background-image: url('bg_about.png');"></div>
-    <div id="bg-travel" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" style="background-image: url('bg_travel.png');"></div>
-    <div id="bg-social" class="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0" style="background-image: url('bg_social.png');"></div>
+    <div id="bg-home" class="absolute inset-0 w-full h-full bg-cover bg-center opacity-100 scale-100" style="background-image: url('bg_home.png');"></div>
+    <div id="bg-about" class="absolute inset-0 w-full h-full bg-cover bg-center opacity-0 scale-105" style="background-image: url('bg_about.png');"></div>
+    <div id="bg-travel" class="absolute inset-0 w-full h-full bg-cover bg-center opacity-0 scale-105" style="background-image: url('bg_travel.png');"></div>
+    <div id="bg-social" class="absolute inset-0 w-full h-full bg-cover bg-center opacity-0 scale-105" style="background-image: url('bg_social.png');"></div>
     
     <!-- Dark Vignette Overlay to enhance text readability -->
-    <div class="absolute inset-0 bg-gradient-to-t from-[#020813]/70 via-[#020813]/40 to-[#020813]/25"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#020813] via-[#020813]/60 to-[#020813]/40"></div>
   </div>
+
+  <!-- Custom Glowing Cursor elements (Hidden on mobile) -->
+  <div id="custom-cursor-dot" class="fixed top-0 left-0 w-2.5 h-2.5 rounded-full pointer-events-none z-50 mix-blend-screen opacity-0" style="background-color: var(--accent-color); box-shadow: 0 0 8px var(--accent-color);"></div>
+  <div id="custom-cursor-glow" class="fixed top-0 left-0 w-8 h-8 border rounded-full pointer-events-none z-50 flex items-center justify-center text-[8px] font-black tracking-widest uppercase text-center opacity-0 scale-75 transition-all duration-300" style="color: var(--accent-color); border-color: var(--accent-color); box-shadow: 0 0 15px var(--accent-glow);"></div>
 
   <!-- Header Section with Responsive Floating Glassmorphic Nav Bar -->
   <header class="relative z-30 w-full py-6 px-4 md:px-12 flex justify-center sticky top-0">
-    <nav class="flex flex-wrap items-center justify-center gap-2 md:gap-8 bg-slate-950/50 backdrop-blur-xl py-3 px-6 md:px-12 rounded-full border border-white/10 shadow-2xl max-w-2xl w-full">
-      <button onclick="switchTab(0)" class="nav-btn active text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-semibold tracking-wide" id="tab-0">
+    <nav class="flex flex-wrap items-center justify-center gap-2 md:gap-8 bg-slate-950/45 backdrop-blur-2xl py-3 px-6 md:px-12 rounded-full border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] max-w-2xl w-full">
+      <button onclick="switchTab(0)" class="nav-btn magnetic-element active text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-bold tracking-wide" id="tab-0" data-cursor-hover>
         <i class="fa-solid fa-house mr-1.5 text-xs opacity-85"></i>Home
       </button>
-      <button onclick="switchTab(1)" class="nav-btn text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-semibold tracking-wide" id="tab-1">
+      <button onclick="switchTab(1)" class="nav-btn magnetic-element text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-bold tracking-wide" id="tab-1" data-cursor-hover>
         <i class="fa-brands fa-youtube mr-1.5 text-xs opacity-85"></i>YouTube
       </button>
-      <button onclick="switchTab(2)" class="nav-btn text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-semibold tracking-wide" id="tab-2">
+      <button onclick="switchTab(2)" class="nav-btn magnetic-element text-sm md:text-base text-white/60 hover:text-white px-4 py-1.5 rounded-full cursor-pointer font-bold tracking-wide" id="tab-2" data-cursor-hover>
         <i class="fa-solid fa-share-nodes mr-1.5 text-xs opacity-85"></i>Social Hub
       </button>
     </nav>
   </header>
 
-  <!-- Main Content Viewport Container -->
+  <!-- Main Content Container -->
   <main class="relative z-20 flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-8 flex flex-col justify-start">
     <div class="relative w-full">
 
       <!-- ==============================================
            PAGE 1: HOME (Mushahid Official Mobile Zone)
            ============================================== -->
-      <section id="section-0" class="page-section active-section flex flex-col gap-10 w-full">
+      <section id="section-0" class="page-section active-section flex flex-col gap-12 w-full">
         <!-- Elegant Hero Title -->
         <div class="text-center max-w-3xl mx-auto flex flex-col items-center">
-          <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-cyan-400/30 shadow-[0_0_30px_rgba(0,210,196,0.3)] mb-6 transition-all duration-500 hover:scale-105 hover:border-cyan-400">
+          <div class="scroll-reveal-item w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-cyan-400/30 shadow-[0_0_30px_rgba(0,210,196,0.3)] mb-6 transition-all duration-500 hover:scale-105 hover:border-cyan-400 cursor-pointer tilt-element" data-cursor-text="OWNER">
             <img src="profile.png" alt="Mushahid" class="w-full h-full object-cover">
           </div>
-          <h1 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 shining-text">
+          <h1 class="scroll-reveal-item text-4xl md:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 neon-glow-header">
             Mushahid Official<br class="hidden sm:inline"> Mobile Zone
           </h1>
-          <p class="text-slate-300 text-base md:text-xl font-light tracking-wide leading-relaxed max-w-2xl mx-auto">
+          <p class="scroll-reveal-item text-slate-300 text-base md:text-xl font-light tracking-wide leading-relaxed max-w-2xl mx-auto">
             Experience premium grade mobile equipment & accessories crafted with durability. Browse our curated gear collections and order directly via WhatsApp.
           </p>
         </div>
 
         <!-- Equipment Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-4">
+        <div class="grid-reveal-trigger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 my-4">
           
           <!-- Card 1: Headphones -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-headphones text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">Wireless Headphones</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">Wireless Headphones</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   High-fidelity wireless sound, active noise isolation, deep bass, and comfortable cushioned ear cups.
                 </p>
@@ -209,20 +231,20 @@
               <span class="text-xl font-extrabold text-white">Rs. 2,499</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20Wireless%20Headphones%20for%20Rs.%202,499." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
           </div>
 
           <!-- Card 2: Earpods -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-ear-listen text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">Wireless Earpods</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">Wireless Earpods</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   Ultra-compact true wireless stereo buds, instant touch control sensors, and type-C charging.
                 </p>
@@ -232,20 +254,20 @@
               <span class="text-xl font-extrabold text-white">Rs. 1,899</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20Wireless%20Earpods%20for%20Rs.%201,899." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
           </div>
 
           <!-- Card 3: Handsfree -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-headphones-simple text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">High-Bass Handsfree</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">High-Bass Handsfree</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   High-definition premium wired handsfree with built-in microphone and tangle-free cord mechanism.
                 </p>
@@ -255,20 +277,20 @@
               <span class="text-xl font-extrabold text-white">Rs. 499</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20High-Bass%20Handsfree%20for%20Rs.%20499." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
           </div>
 
           <!-- Card 4: Mobile Covers -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-mobile-screen-button text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">Premium Covers</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">Premium Covers</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   Ultra-slim shockproof hybrid cases and high-transparency crystal protectors for all device models.
                 </p>
@@ -278,20 +300,20 @@
               <span class="text-xl font-extrabold text-white">Rs. 299</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20Premium%20Mobile%20Covers%20for%20Rs.%20299." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
           </div>
 
           <!-- Card 5: Protectors -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-shield-halved text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">9H Glass Protectors</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">9H Glass Protectors</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   Super tough 9H tempered glass screen protectors, edge-to-edge shield protection, oleophobic surface.
                 </p>
@@ -301,20 +323,20 @@
               <span class="text-xl font-extrabold text-white">Rs. 199</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%209H%20Glass%20Protectors%20for%20Rs.%20199." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
           </div>
 
           <!-- Card 6: Chargers -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-bolt text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">Fast Chargers</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">Fast Chargers</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   25W speed charging power adapters and robust durable braided lightning/type-C charging cables.
                 </p>
@@ -324,20 +346,20 @@
               <span class="text-xl font-extrabold text-white">Rs. 799</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20a%20Fast%20Charger%20for%20Rs.%20799." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
           </div>
 
           <!-- Card 7: Mobile Stands -->
-          <div class="glass-card p-6 rounded-3xl flex flex-col justify-between h-full group">
+          <div class="product-card tilt-element glass-card p-6 rounded-3xl flex flex-col justify-between h-[340px] group cursor-pointer" data-cursor-text="ORDER">
             <div class="flex flex-col gap-4">
               <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20 group-hover:scale-110 transition-transform duration-300">
                 <i class="fa-solid fa-cubes text-2xl text-cyan-400"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-white mb-2">Mobile Stands</h3>
+                <h3 class="text-xl font-bold text-white mb-2 text-bloom">Mobile Stands</h3>
                 <p class="text-slate-400 text-sm leading-relaxed">
                   Fully adjustable aluminum desktop stand holder, non-slip design, perfect for streaming.
                 </p>
@@ -347,7 +369,7 @@
               <span class="text-xl font-extrabold text-white">Rs. 399</span>
               <a href="https://wa.me/923038317618?text=Hello%20Mushahid%20Official%20Mobile%20Zone,%20I'm%20interested%20in%20buying%20the%20Mobile%20Stand%20for%20Rs.%20399." 
                  target="_blank" rel="noopener noreferrer" 
-                 class="flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300">
+                 class="magnetic-element flex items-center gap-1.5 bg-cyan-600/20 hover:bg-cyan-500 text-cyan-300 hover:text-white border border-cyan-500/30 font-bold py-2 px-4 rounded-xl text-xs transition-all duration-300 pulse-heartbeat">
                 <i class="fa-solid fa-cart-shopping"></i>Order
               </a>
             </div>
@@ -356,14 +378,15 @@
         </div>
 
         <!-- WhatsApp Support Banner Area -->
-        <div class="glass-panel p-8 rounded-3xl text-center max-w-2xl mx-auto border border-cyan-500/20 my-6">
-          <h3 class="text-2xl font-bold text-white mb-2">For any queries, contact here on WhatsApp</h3>
+        <div class="scroll-reveal-item glass-panel p-8 rounded-3xl text-center max-w-2xl mx-auto border border-cyan-500/20 my-6">
+          <h3 class="text-2xl font-bold text-white mb-2 text-bloom">For any queries, contact here on WhatsApp</h3>
           <p class="text-slate-300 mb-6 text-sm md:text-base">
             Have questions about accessories or order tracking? Tap below to chat instantly with our support team.
           </p>
           <a href="https://wa.me/923038317618" target="_blank" rel="noopener noreferrer" 
-             class="inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
-            <i class="fa-brands fa-whatsapp text-2xl animate-bounce"></i>
+             class="magnetic-element inline-flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] pulse-heartbeat"
+             data-cursor-text="CHAT">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
             <span>Chat on WhatsApp</span>
           </a>
         </div>
@@ -372,21 +395,22 @@
       <!-- ==============================================
            PAGE 2: ABOUT YOUTUBE CHANNEL (Dark Red Theme)
            ============================================== -->
-      <section id="section-1" class="page-section hidden-section flex flex-col gap-6 items-center w-full max-w-4xl mx-auto">
+      <section id="section-1" class="page-section hidden-section flex flex-col gap-10 items-center w-full max-w-4xl mx-auto">
         <!-- Title -->
         <div class="text-center">
-          <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-2 shining-text">
+          <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-2 neon-glow-header">
             About YouTube Channel
           </h1>
-          <p class="text-red-300 text-sm md:text-base font-light tracking-widest uppercase">
+          <p class="text-red-400 text-sm md:text-base font-light tracking-widest uppercase">
             Official Content Hub
           </p>
         </div>
 
-        <!-- Image (2.jpeg) STRICTLY under the heading -->
-        <div class="w-full max-w-3xl rounded-3xl overflow-hidden border border-red-500/20 shadow-[0_0_40px_rgba(239,68,68,0.2)] bg-slate-900/50 p-2.5">
-          <div class="rounded-2xl overflow-hidden aspect-[16/9] w-full bg-slate-950">
-            <img src="2.jpeg" alt="YouTube Production Studio" class="w-full h-full object-cover">
+        <!-- Image (2.jpeg) STRICTLY under the heading with Progressive Loading & 3D tilt -->
+        <div class="scroll-reveal-item w-full max-w-3xl rounded-3xl overflow-hidden border border-red-500/20 shadow-[0_0_40px_rgba(239,68,68,0.15)] bg-slate-900/50 p-2.5 tilt-element cursor-pointer" data-cursor-text="STUDIO">
+          <div class="rounded-2xl overflow-hidden aspect-[16/9] w-full progress-image-container">
+            <div class="absolute inset-0 skeleton-loader z-10"></div>
+            <img src="2.jpeg" alt="YouTube Production Studio" class="w-full h-full object-cover opacity-0 scale-105">
           </div>
         </div>
 
@@ -396,42 +420,42 @@
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             
-            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+            <div class="scroll-reveal-item glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4 group tilt-element" data-cursor-hover>
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0 group-hover:scale-110 transition-transform">
                 <i class="fa-solid fa-music text-red-500"></i>
               </div>
               <div>
-                <h4 class="text-lg font-bold text-white">Pushto Noahy</h4>
+                <h4 class="text-lg font-bold text-white text-bloom">Pushto Noahy</h4>
                 <p class="text-slate-400 text-xs mt-0.5">High-quality audio, deep spiritual recitations & classical compositions.</p>
               </div>
             </div>
 
-            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+            <div class="scroll-reveal-item glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4 group tilt-element" data-cursor-hover>
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0 group-hover:scale-110 transition-transform">
                 <i class="fa-solid fa-heart-pulse text-red-500"></i>
               </div>
               <div>
-                <h4 class="text-lg font-bold text-white">Pushto Seena Zani</h4>
+                <h4 class="text-lg font-bold text-white text-bloom">Pushto Seena Zani</h4>
                 <p class="text-slate-400 text-xs mt-0.5">Sincere emotional expressions, historical accounts, and cultural reflections.</p>
               </div>
             </div>
 
-            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+            <div class="scroll-reveal-item glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4 group tilt-element" data-cursor-hover>
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0 group-hover:scale-110 transition-transform">
                 <i class="fa-solid fa-compass text-red-500"></i>
               </div>
               <div>
-                <h4 class="text-lg font-bold text-white">Travel & Tour Content</h4>
+                <h4 class="text-lg font-bold text-white text-bloom">Travel & Tour Content</h4>
                 <p class="text-slate-400 text-xs mt-0.5">Scenic documentations, exploratory vlogs of remote northern valleys and cities.</p>
               </div>
             </div>
 
-            <div class="glow-item-hover glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4">
-              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0">
+            <div class="scroll-reveal-item glass-card p-5 rounded-2xl border border-white/5 cursor-pointer flex items-center gap-4 group tilt-element" data-cursor-hover>
+              <div class="w-10 h-10 rounded-full bg-red-600/10 flex items-center justify-center border border-red-600/30 shrink-0 group-hover:scale-110 transition-transform">
                 <i class="fa-solid fa-bullhorn text-red-500"></i>
               </div>
               <div>
-                <h4 class="text-lg font-bold text-white">Promoting Services</h4>
+                <h4 class="text-lg font-bold text-white text-bloom">Promoting Services</h4>
                 <p class="text-slate-400 text-xs mt-0.5">Showcasing digital businesses, tech products, and community startups.</p>
               </div>
             </div>
@@ -440,10 +464,11 @@
         </div>
 
         <!-- YouTube Link Icon Button -->
-        <div class="text-center mt-6 p-6 glass-panel rounded-3xl w-full max-w-md border border-red-500/25">
+        <div class="scroll-reveal-item text-center mt-6 p-6 glass-panel rounded-3xl w-full max-w-md border border-red-500/25">
           <p class="text-slate-300 font-light mb-4 text-sm md:text-base">Visit our YouTube channel for updates</p>
           <a href="https://www.youtube.com/@MushahidHOfficial" target="_blank" rel="noopener noreferrer" 
-             class="inline-flex items-center justify-center w-20 h-20 bg-red-600 hover:bg-red-500 rounded-full transition-all duration-500 transform hover:scale-110 shadow-[0_0_20px_rgba(220,38,38,0.5)] group">
+             class="magnetic-element inline-flex items-center justify-center w-20 h-20 bg-red-600 hover:bg-red-500 rounded-full transition-all duration-500 transform hover:scale-110 shadow-[0_0_20px_rgba(220,38,38,0.5)] hover:shadow-[0_0_30px_rgba(220,38,38,0.8)] group pulse-heartbeat"
+             data-cursor-text="PLAY">
             <i class="fa-brands fa-youtube text-4xl text-white group-hover:scale-110 transition-transform"></i>
           </a>
         </div>
@@ -452,10 +477,10 @@
       <!-- ==============================================
            PAGE 3: SOCIAL & TRAVEL HUB (Dynamic Scroll Theme)
            ============================================== -->
-      <section id="section-2" class="page-section hidden-section flex flex-col gap-10 w-full">
+      <section id="section-2" class="page-section hidden-section flex flex-col gap-12 w-full">
         <!-- Title -->
         <div class="text-center max-w-3xl mx-auto">
-          <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-4 shining-text">
+          <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-4 neon-glow-header">
             Social & Travel Hub
           </h1>
           <p class="text-slate-300 text-base md:text-xl font-light tracking-wide max-w-2xl mx-auto">
@@ -463,66 +488,70 @@
           </p>
         </div>
 
-        <!-- Media Gallery (3.jpeg, 4.jpeg, 5.jpeg, 6.jpeg) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-4">
+        <!-- Media Gallery Masonry Layout (3.jpeg, 4.jpeg, 5.jpeg, 6.jpeg) -->
+        <div class="columns-1 sm:columns-2 lg:columns-4 gap-6 space-y-6 my-4 w-full">
           
-          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
-            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
-              <img src="3.jpeg" alt="Travel Frame 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="scroll-reveal-item break-inside-avoid glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20 tilt-element" data-cursor-text="VIEW">
+            <div class="progress-image-container rounded-2xl aspect-[4/3] w-full">
+              <div class="absolute inset-0 skeleton-loader z-10"></div>
+              <img src="3.jpeg" alt="Travel Frame 1" class="w-full h-full object-cover opacity-0 scale-105">
             </div>
           </div>
 
-          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
-            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
-              <img src="4.jpeg" alt="Travel Frame 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="scroll-reveal-item break-inside-avoid glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20 tilt-element" data-cursor-text="VIEW">
+            <div class="progress-image-container rounded-2xl aspect-[3/4] w-full">
+              <div class="absolute inset-0 skeleton-loader z-10"></div>
+              <img src="4.jpeg" alt="Travel Frame 2" class="w-full h-full object-cover opacity-0 scale-105">
             </div>
           </div>
 
-          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
-            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
-              <img src="5.jpeg" alt="Travel Frame 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="scroll-reveal-item break-inside-avoid glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20 tilt-element" data-cursor-text="VIEW">
+            <div class="progress-image-container rounded-2xl aspect-[4/3] w-full">
+              <div class="absolute inset-0 skeleton-loader z-10"></div>
+              <img src="5.jpeg" alt="Travel Frame 3" class="w-full h-full object-cover opacity-0 scale-105">
             </div>
           </div>
 
-          <div class="glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20">
-            <div class="overflow-hidden rounded-2xl aspect-[4/3] w-full bg-slate-900">
-              <img src="6.jpeg" alt="Travel Frame 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="scroll-reveal-item break-inside-avoid glass-card p-3.5 rounded-3xl group cursor-pointer border border-white/5 hover:border-emerald-500/20 tilt-element" data-cursor-text="VIEW">
+            <div class="progress-image-container rounded-2xl aspect-[3/4] w-full">
+              <div class="absolute inset-0 skeleton-loader z-10"></div>
+              <img src="6.jpeg" alt="Travel Frame 4" class="w-full h-full object-cover opacity-0 scale-105">
             </div>
           </div>
 
         </div>
 
         <!-- Details and Social links stacked layout -->
-        <div class="flex flex-col gap-10 my-4">
+        <div class="flex flex-col gap-12 my-4">
           
           <!-- Key Points of Hub -->
-          <div class="flex flex-col gap-6 max-w-4xl mx-auto w-full">
-            <h2 class="text-2xl md:text-3xl font-extrabold text-white text-center">Hub Highlights</h2>
+          <div class="flex flex-col gap-8 max-w-4xl mx-auto w-full">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white text-center text-bloom">Hub Highlights</h2>
             <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <li class="glow-item-hover flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5">
+              <li class="scroll-reveal-item flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5 glass-card tilt-element" data-cursor-hover>
                 <span class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center border border-emerald-500/30 text-emerald-400 shrink-0">
                   <i class="fa-solid fa-bell text-xl"></i>
                 </span>
                 <div>
-                  <h4 class="text-lg font-bold text-white mb-2">Keep yourself updated with our content</h4>
+                  <h4 class="text-lg font-bold text-white mb-2 text-bloom">Keep yourself updated with our content</h4>
                   <p class="text-slate-400 text-sm leading-relaxed">Stay connected across Facebook and Instagram to receive instant alerts of new updates.</p>
                 </div>
               </li>
-              <li class="glow-item-hover flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5">
+              <li class="scroll-reveal-item flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5 glass-card tilt-element" data-cursor-hover>
                 <span class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center border border-emerald-500/30 text-emerald-400 shrink-0">
                   <i class="fa-solid fa-circle-play text-xl"></i>
                 </span>
                 <div>
-                  <h4 class="text-lg font-bold text-white mb-2">Watch informative videos</h4>
+                  <h4 class="text-lg font-bold text-white mb-2 text-bloom">Watch informative videos</h4>
                   <p class="text-slate-400 text-sm leading-relaxed">Unlock high-quality vlogs detailing geographical regions and technical services.</p>
                 </div>
               </li>
-              <li class="glow-item-hover flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5">
+              <li class="scroll-reveal-item flex flex-col items-center text-center gap-3 p-6 rounded-2xl border border-white/5 glass-card tilt-element" data-cursor-hover>
                 <span class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center border border-emerald-500/30 text-emerald-400 shrink-0">
                   <i class="fa-solid fa-face-smile text-xl"></i>
                 </span>
                 <div>
-                  <h4 class="text-lg font-bold text-white mb-2">Travel & funny content</h4>
+                  <h4 class="text-lg font-bold text-white mb-2 text-bloom">Travel & funny content</h4>
                   <p class="text-slate-400 text-sm leading-relaxed">Enjoy hilarious reels and memorable moments from our tour packages.</p>
                 </div>
               </li>
@@ -530,9 +559,9 @@
           </div>
 
           <!-- "Join us on" Heading + Social Icons Grid -->
-          <div class="glass-panel p-8 rounded-3xl text-center flex flex-col items-center justify-center gap-6 border border-emerald-500/20 max-w-5xl mx-auto w-full">
+          <div class="scroll-reveal-item glass-panel p-8 rounded-3xl text-center flex flex-col items-center justify-center gap-6 border border-emerald-500/20 max-w-5xl mx-auto w-full">
             <div>
-              <h3 class="text-3xl font-extrabold text-white tracking-wide">Join us on</h3>
+              <h3 class="text-3xl font-extrabold text-white tracking-wide text-bloom">Join us on</h3>
               <p class="text-slate-400 mt-2 text-sm max-w-md mx-auto">Follow us on our official handles to stay in touch!</p>
             </div>
             
@@ -540,38 +569,42 @@
               
               <!-- TikTok Card -->
               <a href="https://www.tiktok.com/@mushahidhofficial" target="_blank" rel="noopener noreferrer" 
-                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-cyan-400/30 text-center transition-all duration-300 hover:scale-105 group">
-                <div class="w-16 h-16 rounded-full bg-black flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.15)] group-hover:shadow-[0_0_20px_rgba(0,242,254,0.6)] transition-all animate-pulse">
+                 class="magnetic-element glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-cyan-400/30 text-center transition-all duration-300 group tilt-element"
+                 data-cursor-text="FOLLOW">
+                <div class="w-16 h-16 rounded-full bg-black flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.15)] group-hover:shadow-[0_0_20px_rgba(0,242,254,0.6)] transition-all pulse-heartbeat">
                   <i class="fa-brands fa-tiktok text-3xl text-white"></i>
                 </div>
-                <span class="text-white font-bold group-hover:text-cyan-400 transition-colors text-xs md:text-sm tracking-wide">Mushahid Official TikTok</span>
+                <span class="text-white font-bold group-hover:text-cyan-400 transition-colors text-xs md:text-sm tracking-wide text-bloom">Mushahid Official TikTok</span>
               </a>
 
               <!-- Instagram Card -->
               <a href="https://www.instagram.com/mushahidhofficial" target="_blank" rel="noopener noreferrer" 
-                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-pink-500/30 text-center transition-all duration-300 hover:scale-105 group">
-                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.2)] group-hover:shadow-[0_0_20px_rgba(236,72,153,0.6)] transition-all animate-pulse">
+                 class="magnetic-element glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-pink-500/30 text-center transition-all duration-300 group tilt-element"
+                 data-cursor-text="FOLLOW">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.2)] group-hover:shadow-[0_0_20px_rgba(236,72,153,0.6)] transition-all pulse-heartbeat">
                   <i class="fa-brands fa-instagram text-3xl text-white"></i>
                 </div>
-                <span class="text-white font-bold group-hover:text-pink-400 transition-colors text-xs md:text-sm tracking-wide">Official Instagram</span>
+                <span class="text-white font-bold group-hover:text-pink-400 transition-colors text-xs md:text-sm tracking-wide text-bloom">Official Instagram</span>
               </a>
 
               <!-- Facebook Card -->
               <a href="https://www.facebook.com/share/1DwpShYYYk/" target="_blank" rel="noopener noreferrer" 
-                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-blue-500/30 text-center transition-all duration-300 hover:scale-105 group">
-                <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.2)] group-hover:shadow-[0_0_20px_rgba(37,99,235,0.6)] transition-all animate-pulse">
+                 class="magnetic-element glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-blue-500/30 text-center transition-all duration-300 group tilt-element"
+                 data-cursor-text="FOLLOW">
+                <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.2)] group-hover:shadow-[0_0_20px_rgba(37,99,235,0.6)] transition-all pulse-heartbeat">
                   <i class="fa-brands fa-facebook-f text-3xl text-white"></i>
                 </div>
-                <span class="text-white font-bold group-hover:text-blue-400 transition-colors text-xs md:text-sm tracking-wide">Official Facebook</span>
+                <span class="text-white font-bold group-hover:text-blue-400 transition-colors text-xs md:text-sm tracking-wide text-bloom">Official Facebook</span>
               </a>
 
               <!-- YouTube Card -->
               <a href="https://www.youtube.com/@MushahidHOfficial" target="_blank" rel="noopener noreferrer" 
-                 class="glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-red-500/30 text-center transition-all duration-300 hover:scale-105 group">
-                <div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.2)] group-hover:shadow-[0_0_20px_rgba(239,68,68,0.6)] transition-all animate-pulse">
+                 class="magnetic-element glass-card p-6 rounded-2xl flex flex-col items-center gap-3 border border-white/5 hover:border-red-500/30 text-center transition-all duration-300 group tilt-element"
+                 data-cursor-text="FOLLOW">
+                <div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.2)] group-hover:shadow-[0_0_20px_rgba(239,68,68,0.6)] transition-all pulse-heartbeat">
                   <i class="fa-brands fa-youtube text-3xl text-white"></i>
                 </div>
-                <span class="text-white font-bold group-hover:text-red-400 transition-colors text-xs md:text-sm tracking-wide">Official YouTube</span>
+                <span class="text-white font-bold group-hover:text-red-400 transition-colors text-xs md:text-sm tracking-wide text-bloom">Official YouTube</span>
               </a>
 
             </div>
@@ -592,12 +625,23 @@
 
   <!-- Fixed Neon WhatsApp Button (Bottom-Right corner) -->
   <a href="https://wa.me/923038317618" target="_blank" rel="noopener noreferrer" 
-     class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full flex items-center justify-center text-2xl transition-all duration-300 hover:scale-110 shadow-[0_0_15px_rgba(16,185,129,0.5)] cursor-pointer animate-bounce"
-     id="whatsapp-fixed">
+     class="magnetic-element fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full flex items-center justify-center text-2xl transition-all duration-300 hover:scale-110 shadow-[0_0_15px_rgba(16,185,129,0.5)] cursor-pointer pulse-heartbeat animate-bounce"
+     id="whatsapp-fixed"
+     data-cursor-text="CHAT">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- Vanilla JS Controller Engine -->
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- GSAP Engine & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Motion (Framer Motion Browser Package) -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+  <!-- Vanilla Controller Engine -->
   <script>
     let currentTab = 0;
 
@@ -624,67 +668,469 @@
     ];
 
     /**
-     * Handles tab switching state changes
+     * Progressive Loading Image Handler (Pure JS Implementation)
+     */
+    function initProgressiveImageLoading() {
+      document.querySelectorAll('.progress-image-container img').forEach(img => {
+        const container = img.closest('.progress-image-container');
+        const skeleton = container ? container.querySelector('.skeleton-loader') : null;
+        
+        const reveal = () => {
+          if (skeleton) {
+            gsap.to(skeleton, { 
+              opacity: 0, 
+              duration: 0.5, 
+              onComplete: () => {
+                if (skeleton.parentNode) skeleton.parentNode.removeChild(skeleton);
+              } 
+            });
+          }
+          gsap.to(img, { 
+            opacity: 1, 
+            scale: 1, 
+            duration: 0.8, 
+            ease: "power2.out" 
+          });
+        };
+
+        if (img.complete) {
+          // If image is already cached/loaded, reveal immediately
+          reveal();
+        } else {
+          // Wait for load event
+          img.addEventListener('load', reveal);
+          img.addEventListener('error', () => {
+            if (skeleton) skeleton.remove();
+          });
+        }
+      });
+    }
+
+    /**
+     * Custom Glowing Cursor Engine
+     */
+    const cursorDot = document.getElementById('custom-cursor-dot');
+    const cursorGlow = document.getElementById('custom-cursor-glow');
+    let mouseX = 0, mouseY = 0;
+    let dotX = 0, dotY = 0;
+    let glowX = 0, glowY = 0;
+    let isMoving = false;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      if (!isMoving) {
+        gsap.to([cursorDot, cursorGlow], { opacity: 1, duration: 0.3 });
+        isMoving = true;
+      }
+    });
+
+    // Animate loop for smooth tracking latency
+    gsap.ticker.add(() => {
+      if (isMoving) {
+        dotX += (mouseX - dotX) * 0.25;
+        dotY += (mouseY - dotY) * 0.25;
+        gsap.set(cursorDot, { x: dotX - 5, y: dotY - 5 });
+
+        glowX += (mouseX - glowX) * 0.15;
+        glowY += (mouseY - glowY) * 0.15;
+        gsap.set(cursorGlow, { x: glowX - 16, y: glowY - 16 });
+      }
+    });
+
+    // Theme updater for Cursor
+    function updateCursorTheme(color) {
+      if (!cursorDot || !cursorGlow) return;
+      cursorDot.style.backgroundColor = color;
+      cursorGlow.style.color = color;
+      cursorGlow.style.borderColor = color;
+      cursorGlow.style.boxShadow = `0 0 15px ${color.replace('rgb', 'rgba').replace(')', ', 0.45)')}`;
+    }
+
+    // Interaction binds for cursor hovers
+    function bindCursorInteractions() {
+      document.querySelectorAll('[data-cursor-hover], [data-cursor-text], a, button').forEach(el => {
+        // Prevent duplicate binds
+        if (el.dataset.cursorBound) return;
+        el.dataset.cursorBound = "true";
+
+        el.addEventListener('mouseenter', () => {
+          const text = el.getAttribute('data-cursor-text') || '';
+          if (text) {
+            cursorGlow.innerText = text;
+            gsap.to(cursorGlow, {
+              scale: 1.8,
+              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              duration: 0.3,
+              ease: "power2.out"
+            });
+            gsap.to(cursorDot, { scale: 0, duration: 0.2 });
+          } else {
+            gsap.to(cursorGlow, {
+              scale: 1.4,
+              backgroundColor: 'rgba(255, 255, 255, 0.03)',
+              duration: 0.3,
+              ease: "power2.out"
+            });
+          }
+        });
+
+        el.addEventListener('mouseleave', () => {
+          cursorGlow.innerText = '';
+          gsap.to(cursorGlow, {
+            scale: 1,
+            backgroundColor: 'transparent',
+            duration: 0.3,
+            ease: "power2.out"
+          });
+          gsap.to(cursorDot, { scale: 1, duration: 0.2 });
+        });
+      });
+    }
+
+    /**
+     * Parallax 3D Tilt Effect
+     */
+    function initParallaxTilt() {
+      document.querySelectorAll('.tilt-element').forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const px = (x / rect.width) - 0.5;
+          const py = (y / rect.height) - 0.5;
+          
+          const maxRotate = 10;
+          const rotateY = px * maxRotate;
+          const rotateX = -py * maxRotate;
+          
+          gsap.to(el, {
+            rotateX: rotateX,
+            rotateY: rotateY,
+            transformPerspective: 800,
+            ease: "power2.out",
+            duration: 0.4,
+            overwrite: "auto"
+          });
+        });
+        
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, {
+            rotateX: 0,
+            rotateY: 0,
+            ease: "power2.out",
+            duration: 0.6,
+            overwrite: "auto"
+          });
+        });
+      });
+    }
+
+    /**
+     * Magnetic Cursor Attraction
+     */
+    function initMagneticInteractions() {
+      document.querySelectorAll('.magnetic-element').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const btnX = rect.left + rect.width / 2;
+          const btnY = rect.top + rect.height / 2;
+          
+          const distX = e.clientX - btnX;
+          const distY = e.clientY - btnY;
+          
+          gsap.to(btn, {
+            x: distX * 0.35,
+            y: distY * 0.35,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: "auto"
+          });
+        });
+        
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, {
+            x: 0,
+            y: 0,
+            duration: 0.6,
+            ease: "elastic.out(1, 0.3)",
+            overwrite: "auto"
+          });
+        });
+      });
+    }
+
+    /**
+     * 3D Floating Product Cards
+     */
+    function initProductCardFloating() {
+      document.querySelectorAll('#section-0 .product-card').forEach((card, index) => {
+        // Floating loop tween
+        const floatTween = gsap.fromTo(card,
+          { y: 0 },
+          {
+            y: -10,
+            duration: 2.2 + Math.random() * 1.2,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: index * 0.15
+          }
+        );
+        
+        card.addEventListener('mouseenter', () => floatTween.pause());
+        card.addEventListener('mouseleave', () => floatTween.resume());
+      });
+    }
+
+    /**
+     * Lenis Smooth Scroll Engine
+     */
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Register ScrollTrigger integrations with Lenis
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    /**
+     * Section specific animation initializations (GSAP ScrollTrigger reveals)
+     */
+    function initSectionAnimations(index) {
+      // Clear old ScrollTrigger bounds
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      
+      const currentSec = document.getElementById(`section-${index}`);
+      if (!currentSec) return;
+
+      // Reset starting values
+      const revealItems = currentSec.querySelectorAll('.scroll-reveal-item');
+      gsap.set(revealItems, { opacity: 0, y: 35 });
+
+      // Staggered reveal for grid cards or sub-elements
+      if (index === 0) {
+        // Stagger fade-in of cards
+        gsap.to(currentSec.querySelectorAll('.product-card'), {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power2.out"
+        });
+        // Reveal standard descriptions
+        gsap.to(currentSec.querySelectorAll('.scroll-reveal-item'), {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power2.out"
+        });
+      } 
+      else if (index === 1) {
+        // Slide up layout content
+        gsap.to(revealItems, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power2.out"
+        });
+      } 
+      else if (index === 2) {
+        // Cascade animation on masonry cards
+        gsap.to(currentSec.querySelectorAll('.break-inside-avoid'), {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power2.out"
+        });
+
+        // Other sub items in page 3
+        gsap.to(revealItems, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power2.out"
+        });
+
+        // Dynamic background fading on scroll down (Greenery travel to Vibrant social)
+        gsap.fromTo("#bg-travel", 
+          { opacity: 1 },
+          {
+            opacity: 0,
+            scrollTrigger: {
+              trigger: "main",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true
+            }
+          }
+        );
+
+        gsap.fromTo("#bg-social", 
+          { opacity: 0 },
+          {
+            opacity: 1,
+            scrollTrigger: {
+              trigger: "main",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: true
+            }
+          }
+        );
+
+        // Interpolate theme colors on scroll
+        ScrollTrigger.create({
+          trigger: "main",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          onUpdate: (self) => {
+            const ratio = self.progress;
+            // Green: rgb(34, 197, 94) -> Pink: rgb(219, 39, 119)
+            const r = Math.round(34 + (219 - 34) * ratio);
+            const g = Math.round(197 + (39 - 197) * ratio);
+            const b = Math.round(94 + (119 - 94) * ratio);
+            
+            const color = `rgb(${r}, ${g}, ${b})`;
+            const glow = `rgba(${r}, ${g}, ${b}, 0.45)`;
+            const glowText = `rgba(${r}, ${g}, ${b}, 0.6)`;
+            
+            const root = document.documentElement;
+            root.style.setProperty('--accent-color', color);
+            root.style.setProperty('--accent-glow', glow);
+            root.style.setProperty('--glow-color', glowText);
+            
+            const waButton = document.getElementById('whatsapp-fixed');
+            if (waButton) {
+              waButton.style.boxShadow = `0 0 15px ${glow}`;
+              waButton.style.backgroundColor = color;
+            }
+            updateCursorTheme(color);
+          }
+        });
+      }
+
+      ScrollTrigger.refresh();
+    }
+
+    /**
+     * Seamless Section Swapping Engine (Framer Motion equivalent)
      */
     function switchTab(index) {
       if (index === currentTab) return;
 
       const prevSection = document.getElementById(`section-${currentTab}`);
       const nextSection = document.getElementById(`section-${index}`);
+      if (!prevSection || !nextSection) return;
 
-      // Hide previous section content
-      prevSection.classList.remove('active-section');
-      prevSection.classList.add('hidden-section');
+      // Lock navigations during page transitions
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.style.pointerEvents = 'none');
 
-      // Setup Background transitions
+      // Create sequence timeline
+      const tl = gsap.timeline({
+        onComplete: () => {
+          prevSection.classList.add('hidden-section');
+          prevSection.classList.remove('active-section');
+          prevSection.style.display = 'none';
+
+          // Show next section structure
+          nextSection.style.display = 'flex';
+          nextSection.classList.remove('hidden-section');
+          nextSection.classList.add('active-section');
+
+          // Smoothly reveal new section container (Motion transition)
+          gsap.fromTo(nextSection, 
+            { opacity: 0, y: 30, scale: 0.98 },
+            { 
+              opacity: 1, 
+              y: 0, 
+              scale: 1, 
+              duration: 0.5, 
+              ease: "power2.out",
+              onComplete: () => {
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.style.pointerEvents = 'auto');
+              }
+            }
+          );
+
+          // Trigger sub-animations & refresh scroll boundaries
+          initSectionAnimations(index);
+        }
+      });
+
+      // Slide and fade out the current active view
+      tl.to(prevSection, { opacity: 0, y: -30, scale: 0.98, duration: 0.35, ease: "power2.in" });
+
+      // Animate backgrounds with zoom zoom transitions
       const bgIds = ['bg-home', 'bg-about', 'bg-travel', 'bg-social'];
-      
       bgIds.forEach(bgId => {
         const el = document.getElementById(bgId);
         
         if (index === 2) {
-          // If entering Social Hub (Tab 2), calculate scroll dynamic opacity
-          if (bgId === 'bg-travel') el.style.opacity = '1';
-          else if (bgId === 'bg-social') el.style.opacity = '0';
-          else el.style.opacity = '0';
-        } else {
-          // Normal background opacity toggles
-          if (bgId === tabThemes[index].bgId) {
-            el.style.opacity = '1';
+          // Social Hub triggers green travel basebg
+          if (bgId === 'bg-travel') {
+            gsap.to(el, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" });
           } else {
-            el.style.opacity = '0';
+            gsap.to(el, { opacity: 0, scale: 1.05, duration: 0.8, ease: "power2.out" });
+          }
+        } else {
+          if (bgId === tabThemes[index].bgId) {
+            gsap.to(el, { opacity: 1, scale: 1.0, duration: 0.8, ease: "power2.out" });
+          } else {
+            gsap.to(el, { opacity: 0, scale: 1.05, duration: 0.8, ease: "power2.out" });
           }
         }
       });
 
-      // Update color system properties
+      // Shift theme colors dynamically
       const activeTheme = tabThemes[index];
       const root = document.documentElement;
-      root.style.setProperty('--accent-color', activeTheme.color);
-      root.style.setProperty('--accent-glow', activeTheme.glow);
-      root.style.setProperty('--glow-color', activeTheme.glowText);
-
-      // Instantly adjust fixed WhatsApp button theme matches
-      const waButton = document.getElementById('whatsapp-fixed');
-      if (waButton) {
-        if (index === 1) {
-          waButton.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.5)';
-          waButton.classList.replace('bg-emerald-500', 'bg-red-600');
-          waButton.classList.replace('hover:bg-emerald-400', 'hover:bg-red-500');
-        } else if (index === 2) {
-          waButton.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.5)';
-          waButton.classList.replace('bg-red-600', 'bg-emerald-500');
-          waButton.classList.replace('hover:bg-red-500', 'hover:bg-emerald-400');
-        } else {
-          waButton.style.boxShadow = '0 0 15px rgba(0, 210, 196, 0.5)';
-          waButton.classList.replace('bg-red-600', 'bg-cyan-500');
-          waButton.classList.replace('hover:bg-red-500', 'hover:bg-cyan-400');
-          waButton.classList.replace('bg-emerald-500', 'bg-cyan-500');
-          waButton.classList.replace('hover:bg-emerald-400', 'hover:bg-cyan-400');
+      gsap.to(root, {
+        duration: 0.6,
+        "--accent-color": activeTheme.color,
+        "--accent-glow": activeTheme.glow,
+        "--glow-color": activeTheme.glowText,
+        onUpdate: () => {
+          const color = root.style.getPropertyValue('--accent-color');
+          const glow = root.style.getPropertyValue('--accent-glow');
+          const waButton = document.getElementById('whatsapp-fixed');
+          
+          if (waButton) {
+            waButton.style.boxShadow = `0 0 15px ${glow}`;
+            if (index === 1) {
+              waButton.style.backgroundColor = 'rgb(220, 38, 38)'; // YouTube Red match
+            } else if (index === 2) {
+              waButton.style.backgroundColor = 'rgb(34, 197, 94)'; // Green Travel match
+            } else {
+              waButton.style.backgroundColor = 'rgb(0, 210, 196)'; // Cyan Home match
+            }
+          }
+          updateCursorTheme(color);
         }
-      }
+      });
 
-      // Update Nav active tags styles
+      // Update navbar links active indicators
       document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
         if (idx === index) {
           btn.classList.add('active');
@@ -693,56 +1139,17 @@
         }
       });
 
-      // Scroll viewport back to top smoothly on switch
-      window.scrollTo({ top: 0, behavior: 'instant' });
-
-      // Fade-in new section content
-      setTimeout(() => {
-        nextSection.classList.remove('hidden-section');
-        nextSection.classList.add('active-section');
-      }, 100);
+      // Reset scroll position to top
+      lenis.scrollTo(0, { immediate: true });
 
       currentTab = index;
     }
 
     /**
-     * Scroll dynamic background transitions listener (Only on Tab 2)
+     * Initial Setup on Load
      */
-    window.addEventListener('scroll', () => {
-      if (currentTab === 2) {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-        
-        if (scrollHeight > 0) {
-          const ratio = Math.min(Math.max(scrollTop / scrollHeight, 0), 1);
-          
-          // Interpolate background image crossfades
-          document.getElementById('bg-travel').style.opacity = (1 - ratio).toString();
-          document.getElementById('bg-social').style.opacity = ratio.toString();
-
-          // Interpolate accent theme color green-rgb(34, 197, 94) to instagram/tiktok mix-rgb(219, 39, 119)
-          const startRGB = [34, 197, 94];
-          const endRGB = [219, 39, 119];
-          
-          const r = Math.round(startRGB[0] + (endRGB[0] - startRGB[0]) * ratio);
-          const g = Math.round(startRGB[1] + (endRGB[1] - startRGB[1]) * ratio);
-          const b = Math.round(startRGB[2] + (endRGB[2] - startRGB[2]) * ratio);
-
-          const root = document.documentElement;
-          root.style.setProperty('--accent-color', `rgb(${r}, ${g}, ${b})`);
-          root.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.45)`);
-          root.style.setProperty('--glow-color', `rgba(${r}, ${g}, ${b}, 0.6)`);
-
-          const waButton = document.getElementById('whatsapp-fixed');
-          if (waButton) {
-            waButton.style.boxShadow = `0 0 15px rgba(${r}, ${g}, ${b}, 0.5)`;
-          }
-        }
-      }
-    });
-
-    // Initialize Page 1 defaults
     window.addEventListener('DOMContentLoaded', () => {
+      // Default theme setting
       const root = document.documentElement;
       root.style.setProperty('--accent-color', 'rgb(0, 210, 196)');
       root.style.setProperty('--accent-glow', 'rgba(0, 210, 196, 0.45)');
@@ -750,81 +1157,32 @@
       
       const waButton = document.getElementById('whatsapp-fixed');
       if (waButton) {
-        waButton.classList.replace('bg-emerald-500', 'bg-cyan-500');
-        waButton.classList.replace('hover:bg-emerald-400', 'hover:bg-cyan-400');
+        waButton.style.backgroundColor = 'rgb(0, 210, 196)';
         waButton.style.boxShadow = '0 0 15px rgba(0, 210, 196, 0.5)';
       }
+
+      // Initial active styling displays
+      document.getElementById('section-0').style.display = 'flex';
+      document.getElementById('section-1').style.display = 'none';
+      document.getElementById('section-2').style.display = 'none';
+
+      // Start scripts
+      initProgressiveImageLoading();
+      initParallaxTilt();
+      initMagneticInteractions();
+      initProductCardFloating();
+      bindCursorInteractions();
+      
+      // Run first tab animations
+      setTimeout(() => {
+        initSectionAnimations(0);
+        updateCursorTheme('rgb(0, 210, 196)');
+      }, 200);
     });
 
-    // Small Twinkling Stars Animation Engine
-    window.addEventListener('DOMContentLoaded', () => {
-      const canvas = document.createElement('canvas');
-      canvas.id = 'stars-canvas';
-      canvas.style.position = 'fixed';
-      canvas.style.top = '0';
-      canvas.style.left = '0';
-      canvas.style.width = '100%';
-      canvas.style.height = '100%';
-      canvas.style.pointerEvents = 'none';
-      canvas.style.zIndex = '5';
-      document.body.appendChild(canvas);
-
-      const ctx = canvas.getContext('2d');
-      let stars = [];
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      const numStars = 60;
-      for (let i = 0; i < numStars; i++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          radius: Math.random() * 1.3 + 0.4,
-          alpha: Math.random(),
-          speed: Math.random() * 0.012 + 0.004,
-          vx: (Math.random() - 0.5) * 0.15,
-          vy: -(Math.random() * 0.2 + 0.05)
-        });
-      }
-
-      function drawStars() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        stars.forEach(star => {
-          star.x += star.vx;
-          star.y += star.vy;
-          star.alpha += star.speed;
-
-          if (star.alpha > 1 || star.alpha < 0) {
-            star.speed = -star.speed;
-          }
-
-          // Reset if offscreen
-          if (star.y < 0) {
-            star.y = canvas.height;
-            star.x = Math.random() * canvas.width;
-          }
-          if (star.x < 0 || star.x > canvas.width) {
-            star.x = Math.random() * canvas.width;
-          }
-
-          ctx.beginPath();
-          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, Math.min(star.alpha, 1))})`;
-          ctx.shadowBlur = 4;
-          ctx.shadowColor = 'white';
-          ctx.fill();
-        });
-
-        requestAnimationFrame(drawStars);
-      }
-
-      drawStars();
+    // Re-bind cursor listeners when elements dynamically change or show
+    window.addEventListener('resize', () => {
+      ScrollTrigger.refresh();
     });
   </script>
 </body>
